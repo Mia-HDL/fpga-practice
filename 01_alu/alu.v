@@ -37,7 +37,7 @@ module alu #(parameter WIDTH = 8) (
             zero <= 1'b0;
         end else begin
             y    <= y_next;
-            zero <= (y_next == {WIDTH{1'b0}});
+            zero <= (y_next == {WIDTH{1'b0}});    // 零标志：结果为 0 时拉高，等价于 ~|y_next
         end
     end
 endmodule
