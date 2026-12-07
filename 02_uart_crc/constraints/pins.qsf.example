@@ -1,0 +1,38 @@
+# ============================================================
+# pins.qsf.example — 引脚分配模板
+# 复制到自己的 .qsf, 或取消 create_project.tcl 中的 source 注释
+# 引脚号/电平标准按自己开发板原理图修改!
+# ============================================================
+
+# 时钟: 50 MHz 晶振输入
+set_location_assignment PIN_E1  -to clk
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to clk
+
+# 复位: 按键, 低有效
+set_location_assignment PIN_M1  -to rst_n
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to rst_n
+
+# UART 对外: 接 USB-UART 桥 (CH340/CP2102)
+set_location_assignment PIN_A3  -to tx
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to tx
+set_location_assignment PIN_B3  -to rx
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to rx
+
+# 调试/控制输入: 用拨码开关或按键
+set_location_assignment PIN_M2  -to start
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to start
+set_location_assignment PIN_M3  -to err_inject
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to err_inject
+set_location_assignment PIN_M4  -to payload[0]
+set_location_assignment PIN_M5  -to payload[1]
+set_location_assignment PIN_M6  -to payload[2]
+set_location_assignment PIN_M7  -to payload[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to "payload[*]"
+
+# 状态指示: LED
+set_location_assignment PIN_N1  -to busy
+set_location_assignment PIN_N2  -to frame_done
+set_location_assignment PIN_N3  -to frame_ok
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to "busy frame_done frame_ok"
+
+# rx_payload[31:0] 上板可不接物理引脚, 用 SignalTap 观察即可
